@@ -104,6 +104,5 @@ export default class ButtonDom extends Component {
 
 
 ### 展示
-
-<iframe src="https://eric124120.github.io/fmui-react/#/button" width="375px" height="768px" frameborder="0" scrolling="no"> </iframe>
+<iframe height=498 width=510 src="http://player.youku.com/embed/XMjI2MjU3MDMy" frameborder=0 allowfullscreen></iframe>
 
