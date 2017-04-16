@@ -31,6 +31,7 @@ Object.assign(Form.rules, {
 Form：表单form组件
 
 Input：input框组件
+
 | Properties| Descrition| Type| Default|  
 | ----------|---------| ---------| ---------|     
 | type| 类型| String[text,number,hidden,data]| text|
@@ -40,6 +41,7 @@ Input：input框组件
 | containerClassName| input框容器样式| String| null|
 
 Radio：单选框组件
+
 | Properties| Descrition| Type| Default|  
 | ----------|---------| ---------| ---------|     
 | radioData| 单选框数据| Array[{label: '男', value: '1', disabled: true}]| null|
@@ -49,6 +51,7 @@ Radio：单选框组件
 | radioClass| 单选框额外样式| String| null|
 
 Checkbox：多选框组件
+
 | Properties| Descrition| Type| Default|  
 | ----------|---------| ---------| ---------|     
 | checkboxData| 多选框数据| Array[{label: '男', value: '1', disabled: true}]| null|
@@ -58,6 +61,7 @@ Checkbox：多选框组件
 | checkboxClass| 多选框额外样式| String| null|
 
 Select：下来选择组件
+
 | Properties| Descrition| Type| Default|  
 | ----------|---------| ---------| ---------|     
 | validations| 校验规则| Array| null|
