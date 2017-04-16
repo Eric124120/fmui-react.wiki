@@ -92,3 +92,7 @@ export default class DemoToast extends Component {
 	}
 }
 ```
+
+### 展示
+
+https://eric124120.github.io/fmui-react/#/toast
