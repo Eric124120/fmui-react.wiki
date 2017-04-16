@@ -5,28 +5,14 @@ Support WEB
 ### Modal
 
 | Properties| Descrition| Type| Default|  
-| ----------|---------| ---------| ---------|     
+| ----------|---------| ---------| ---------|
+| icon| 图标地址| string| null|
 | type| 类型| normal success fail network loading| normal|
 | show| 是否显示| bool| false|
 | title| 提示标题| string| 提示|
 | content| 提示信息| string| 提示信息|
-| icon| 图标地址| string| null|
-| buttons| Array[{text: "ok", type: 'primary'}]| Array| {text: "ok", type: 'primary'}|
+| buttons| Array[{text: "ok", onClick: ()=>{}, type: 'primary'}]| Array| {text: "ok", onClick: ()=>{}, type: 'primary'}|
 
-
-### 单例模式调用
-```
-Modal.alert({icon: icon, title: title, content: content, buttons: buttons})
-```
-
-组件提供了五个静态方法，参数如下：
-
-| Properties| Descrition| Type| Default|  
-| ----------|---------| ---------| ---------|     
-| icon| 图标地址| string| null|
-| title| 提示标题| string| 提示|
-| content| 提示信息| string| 提示信息|
-| buttons|  Array[{text: "ok", type: 'primary'}]| Array| {text: "ok", type: 'primary'}|
 
 ### 使用用例
 ```
@@ -43,7 +29,9 @@ export default class DemoDodal extends Component {
 		super(prop);
 
 		this.state = {
-			showModal: false
+			alertShow: false,
+			confirmShow: false,
+			iconConfirmShow: false
 		}
 	}
 
@@ -51,68 +39,96 @@ export default class DemoDodal extends Component {
 		Modal.destroy();
 	}
 
-	alert() {
-		const modal = Modal.alert({title: "提示标题", content: "内容提示两行行，内容提示两行行，内容提示两行行", buttons: [
-			{
-				text: "知道了",
-				onClick: function () {
-					modal.destroy();
-					console.log('知道了');
-				}
-			}
-		]})
+	hidden() {
+		this.setState({
+			alertShow: false,
+			confirmShow: false,
+			iconConfirmShow: false
+		});
 	}
 
-	confirm() {
-		const modal = Modal.alert({title: "提示标题", content: "内容提示一行，最小高度145", buttons: [
-			{
-				text: "辅助操作",
-				onClick: function () {
-					modal.destroy();
-					console.log('辅助操作');
-				}
-			},
-			{
-				text: "主操作",
-				onClick: function () {
-					modal.destroy();
-					console.log('主操作');
-				}
-			}
-		]})
-	}
 
 	iconConfirm() {
-		const modal = Modal.alert({icon: reactIcon,title: "提示标题", content: "内容提示一行，最小高度145,内容提示一行，最小高度145", buttons: [
-			{
+		this.setState({
+			show: true,
+			icon: reactIcon,
+			title: "提示标题",
+			content: "内容提示一行，最小高度145,内容提示一行，最小高度145",
+			buttons: [{
 				text: "辅助操作",
 				onClick: function () {
-					modal.destroy();
+					this.destroy();
 					console.log('辅助操作');
 				}
-			},
-			{
+			}, {
 				text: "主操作",
 				onClick: function () {
-					modal.destroy();
+					this.destroy();
 					console.log('主操作');
 				}
-			}
-		]})
+			}]
+		})
 	}
 
 	render() {
+		const { alertShow, confirmShow, iconConfirmShow } = this.state;
+
 		return(
 			<div>
 				<div className="fm-flexbox">
-					<Button size="large" type="white-orange" onTouchEnd={this.alert}>alert</Button>
+					<Button size="large" type="white-orange" onTouchEnd={e => this.setState({alertShow:true})}>alert</Button>
 				</div>
 				<div className="fm-flexbox">
-					<Button size="large" type="white-orange" onTouchEnd={this.confirm}>confirm</Button>
+					<Button size="large" type="white-orange" onTouchEnd={e => this.setState({confirmShow:true})}>confirm</Button>
 				</div>
 				<div className="fm-flexbox">
-					<Button size="large" type="white-orange" onTouchEnd={this.iconConfirm}>iconConfirm</Button>
+					<Button size="large" type="white-orange" onTouchEnd={e => this.setState({iconConfirmShow:true})}>iconConfirm</Button>
 				</div>
+				<Modal show={alertShow}
+				       title='提示标题'
+				       content='内容提示两行行，内容提示两行行，内容提示两行行'
+				       buttons={[{
+					       text: "知道了",
+					       onClick:  e => {
+						       this.hidden();
+						       console.log('知道了');
+					       }
+				       }]}/>
+
+				<Modal show={confirmShow}
+				       title='提示标题'
+				       content='内容提示一行，最小高度145'
+				       buttons={[{
+					       text: "辅助操作",
+					       onClick:  e => {
+						       this.hidden();
+						       console.log('辅助操作');
+					       }
+				       }, {
+					       text: "主操作",
+					       onClick: e => {
+						       this.hidden();
+						       console.log('主操作');
+					       }
+				       }]}/>
+
+				<Modal show={iconConfirmShow}
+				       icon={reactIcon}
+				       title='提示标题'
+				       content='内容提示一行，最小高度145,内容提示一行，最小高度145'
+				       buttons={[{
+					       text: "辅助操作",
+					       onClick: e => {
+						       this.hidden();
+						       console.log('辅助操作');
+					       }
+				       }, {
+					       text: "主操作",
+					       onClick: e => {
+						       this.hidden();
+						       console.log('主操作');
+					       }
+				       }]}/>
 			</div>
 		)
 	}

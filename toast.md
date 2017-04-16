@@ -2,20 +2,10 @@
 
 Support WEB
 
-### Toast
+### Toast 单例模式调用
 
-| Properties| Descrition| Type| Default|  
-| ----------|---------| ---------| ---------|     
-| type| 类型| normal success fail network loading| normal|
-| show| 是否显示| bool| false|
-| message| 提示信息| string| 成功|
-| modal| 是否显示遮罩| bool| true|
-| duration| 弹窗时长| number| 3000|
-| autoClose| 是否自动关闭| bool| true|
-| onClose| 关闭回调函数| function| null|
+组件提供了五个静态方法:
 
-
-### 单例模式调用
 ```
 Toast.success(message, duration, onClose)
 Toast.fail(content, duration, onClose)
@@ -24,7 +14,7 @@ Toast.loading(content, duration, onClose)
 Toast.network(content, duration, onClose)
 ```
 
-组件提供了五个静态方法，参数如下：
+参数如下：
 
 | Properties| Descrition| Type| Default|  
 | ----------|---------| ---------| ---------|     
@@ -40,7 +30,6 @@ import Toast from '../../../packages/toast'
 
 export default class DemoToast extends Component {
 	state = {
-		testShow: false,
 		showToast: false,
 		toastType: 'success',
 		toastTimer: null
@@ -48,10 +37,6 @@ export default class DemoToast extends Component {
 
 	componentWillUnmount () {
 		Toast.destroy();
-	}
-
-	onClick() {
-		this.setState({testShow: true})
 	}
 
 	handler(type) {
@@ -102,11 +87,6 @@ export default class DemoToast extends Component {
 				<div className="fm-flexbox">
 					<Button size="large" type="orange-white" onTouchEnd={this.handler.bind(this, 'loading')}>toast-loading</Button>
 				</div>
-
-				<div className="fm-flexbox">
-					<Button size="large" type="orange-white" onClick={this.onClick.bind(this)}>Toast（非单例模式）</Button>
-				</div>
-				<Toast show={this.state.testShow}/>
 			</div>
 		)
 	}
