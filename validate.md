@@ -28,19 +28,46 @@ Object.assign(Form.rules, {
 
 #### 3、components表单组件：
 
-    Form：表单form组件
-    
-    Input：input框组件
-    
-    Radio：单选框组件
-    
-    Checkbox：多选框组件
-    
-    Select：下来选择组件
-    
-    Textarea：多行文本组件
-    
-    Button：按钮组件
+Form：表单form组件
+
+Input：input框组件
+| Properties| Descrition| Type| Default|  
+| ----------|---------| ---------| ---------|     
+| type| 类型| String[text,number,hidden,data]| text|
+| name| 域名| String| null|
+| validations| 校验规则| Array| null|
+| inputClass| input框样式| String| null|
+| containerClassName| input框容器样式| String| null|
+
+Radio：单选框组件
+| Properties| Descrition| Type| Default|  
+| ----------|---------| ---------| ---------|     
+| radioData| 单选框数据| Array[{label: '男', value: '1', disabled: true}]| null|
+| radioName| 单选框域名| String| null|
+| validations| 校验规则| Array| null|
+| radioType| 单选框展现风格| String[normal:默认，rect：矩形框，cell：单行列表]| null|
+| radioClass| 单选框额外样式| String| null|
+
+Checkbox：多选框组件
+| Properties| Descrition| Type| Default|  
+| ----------|---------| ---------| ---------|     
+| checkboxData| 多选框数据| Array[{label: '男', value: '1', disabled: true}]| null|
+| checkboxName| 多选框域名| String| null|
+| validations| 校验规则| Array| null|
+| checkboxType| 多选框展现风格| String[normal:默认，rect：矩形框，cell：单行列表]| null|
+| checkboxClass| 多选框额外样式| String| null|
+
+Select：下来选择组件
+| Properties| Descrition| Type| Default|  
+| ----------|---------| ---------| ---------|     
+| validations| 校验规则| Array| null|
+| errorClassName| select错误样式| String| null|
+| containerClassName| select容器样式| String| null|
+| errorContainerClassName|  select错误容器样式| String| null|
+
+Textarea：多行文本组件
+
+Button：按钮组件
     
 ### 使用实例：
 
@@ -248,7 +275,6 @@ export default class DemoValidate extends Component{
 	}
 }
 ```
-
 
 ### 展示
 
