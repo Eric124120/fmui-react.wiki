@@ -8,10 +8,10 @@ Support WEB
 
 ```
 Toast.success(message, duration, onClose)
-Toast.fail(content, duration, onClose)
-Toast.normal(content, duration, onClose)
-Toast.loading(content, duration, onClose)
-Toast.network(content, duration, onClose)
+Toast.fail(message, duration, onClose)
+Toast.normal(message, duration, onClose)
+Toast.loading(message, duration, onClose)
+Toast.network(message, duration, onClose)
 ```
 
 参数如下：
