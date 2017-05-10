@@ -22,6 +22,11 @@ Toast.network(message, duration, onClose)
 | duration| 弹窗时长| number| 3000|
 | onClose| 关闭回调函数| function| null|
 
+
+### 设计思路
+
+![Alt text](https://eric124120.github.io/fmui-react/images/toast.png "设计思路")
+
 ### 使用用例
 ```
 import { Component } from 'react'

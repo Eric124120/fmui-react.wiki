@@ -14,6 +14,11 @@
 | ScrollOffset| 滚动加载，距离底部位置| number| 74|
 
 
+### 设计思路
+
+![Alt text](https://eric124120.github.io/fmui-react/images/scrollLoad.png "设计思路")
+
+
 ### 使用实例
 
 ```

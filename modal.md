@@ -13,6 +13,10 @@ Support WEB
 | content| 提示信息| string| 提示信息|
 | buttons| Array[{text: "ok", onClick: ()=>{}, type: 'primary'}]| Array| {text: "ok", onClick: ()=>{}, type: 'primary'}|
 
+### 设计思路
+
+![Alt text](https://eric124120.github.io/fmui-react/images/modal.png "设计思路")
+
 
 ### 使用用例
 ```
